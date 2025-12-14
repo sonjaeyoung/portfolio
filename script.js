@@ -14,47 +14,47 @@ createApp({
             projects: [
                 {
                     title: 'E-Commerce 플랫폼',
-                    description: 'Vue3와 Node.js를 활용한 모던한 전자상거래 플랫폼',
-                    tags: ['Vue3', 'Node.js', 'Express', 'MongoDB'],
+                    description: 'Spring Boot와 JPA를 활용한 RESTful API 서버 및 결제 시스템',
+                    tags: ['Java', 'Spring Boot', 'MySQL', 'JPA'],
                     link: '#',
                     color: '#667eea',
-                    emoji: '🛒',
+                    emoji: '🖥️',
                     hovered: false
                 },
                 {
                     title: 'Task 관리 앱',
-                    description: '실시간 협업을 위한 태스크 관리 애플리케이션',
-                    tags: ['Vue3', 'Firebase', 'Real-time'],
+                    description: 'Spring WebSocket 기반 실시간 백엔드 시스템 및 데이터베이스 설계',
+                    tags: ['Java', 'Spring Boot', 'SQL', 'WebSocket'],
                     link: '#',
                     color: '#f093fb',
-                    emoji: '📋',
+                    emoji: '⚙️',
                     hovered: false
                 },
                 {
                     title: '날씨 정보 대시보드',
-                    description: '실시간 날씨 정보와 통계를 제공하는 대시보드',
-                    tags: ['Vue3', 'API', 'Chart.js'],
+                    description: '외부 API 연동 및 SQL 기반 데이터 처리 백엔드 시스템',
+                    tags: ['Java', 'SQL', 'REST API', 'Spring'],
                     link: '#',
                     color: '#4facfe',
-                    emoji: '🌤️',
+                    emoji: '☁️',
                     hovered: false
                 },
                 {
                     title: '포트폴리오 웹사이트',
-                    description: '개인 포트폴리오를 위한 반응형 웹사이트',
-                    tags: ['Vue3', 'HTML', 'CSS', 'Responsive'],
+                    description: 'Java 서버 배포 및 인프라 구축 프로젝트',
+                    tags: ['Java', 'Spring Boot', 'SQL', 'Tomcat'],
                     link: '#',
                     color: '#43e97b',
-                    emoji: '💼',
+                    emoji: '🚀',
                     hovered: false
                 },
                 {
                     title: '음악 플레이어',
-                    description: '모던한 UI의 웹 기반 음악 플레이어',
-                    tags: ['Vue3', 'Web Audio API', 'UI/UX'],
+                    description: 'Java 기반 스트리밍 서버 및 미디어 처리 백엔드',
+                    tags: ['Java', 'SQL', 'Spring Boot', 'REST API'],
                     link: '#',
                     color: '#fa709a',
-                    emoji: '🎵',
+                    emoji: '🔌',
                     hovered: false
                 }
             ]
