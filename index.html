@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>포트폴리오 | Portfolio</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Navigation -->
+        <nav class="navbar" :class="{ 'scrolled': isScrolled }">
+            <div class="container">
+                <div class="logo">
+                    <a href="#home">JaeYoung</a>
+                </div>
+                <ul class="nav-menu" :class="{ 'active': menuOpen }">
+                    <li><a href="#home" @click="scrollToSection('home')">Home</a></li>
+                    <li><a href="#projects" @click="scrollToSection('projects')">Projects</a></li>
+                    <li><a href="#contact" @click="scrollToSection('contact')">Contact</a></li>
+                </ul>
+                <button class="menu-toggle" @click="toggleMenu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Hero Section -->
+        <section id="home" class="hero">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    <span class="greeting">안녕하세요,</span>
+                    <span class="name">손재영 개발</span>
+                </h1>
+                <p class="hero-description">
+                    모던하고 사용자 친화적인 웹 경험을 만들어갑니다
+                </p>
+                <a href="#projects" class="cta-button" @click.prevent="scrollToSection('projects')">
+                    프로젝트 보기
+                </a>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="projects">
+            <div class="container">
+                <h2 class="section-title">프로젝트</h2>
+                <p class="section-subtitle">최근 작업한 프로젝트들을 소개합니다</p>
+                <div class="projects-grid">
+                    <div 
+                        v-for="(project, index) in projects" 
+                        :key="index"
+                        class="project-card"
+                        @mouseenter="project.hovered = true"
+                        @mouseleave="project.hovered = false"
+                    >
+                        <div class="project-image">
+                            <div class="project-image-placeholder" :style="{ backgroundColor: project.color }">
+                                {{ project.emoji }}
+                            </div>
+                            <div class="project-overlay" :class="{ 'active': project.hovered }">
+                                <a :href="project.link" target="_blank" class="project-link">보러가기</a>
+                            </div>
+                        </div>
+                        <div class="project-info">
+                            <h3 class="project-title">{{ project.title }}</h3>
+                            <p class="project-description">{{ project.description }}</p>
+                            <div class="project-tags">
+                                <span v-for="(tag, tagIndex) in project.tags" :key="tagIndex" class="tag">
+                                    {{ tag }}
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="contact">
+            <div class="container">
+                <h2 class="section-title">연락하기</h2>
+                <p class="section-subtitle">프로젝트 문의나 협업 제안은 언제든 환영합니다</p>
+                <form @submit.prevent="handleSubmit" class="contact-form">
+                    <div class="form-group">
+                        <label for="name">이름</label>
+                        <input 
+                            type="text" 
+                            id="name" 
+                            v-model="form.name" 
+                            required
+                            placeholder="이름을 입력하세요"
+                        >
+                    </div>
+                    <div class="form-group">
+                        <label for="email">이메일</label>
+                        <input 
+                            type="email" 
+                            id="email" 
+                            v-model="form.email" 
+                            required
+                            placeholder="email@example.com"
+                        >
+                    </div>
+                    <div class="form-group">
+                        <label for="message">메시지</label>
+                        <textarea 
+                            id="message" 
+                            v-model="form.message" 
+                            required
+                            rows="5"
+                            placeholder="메시지를 입력하세요"
+                        ></textarea>
+                    </div>
+                    <button type="submit" class="submit-button" :disabled="isSubmitting">
+                        {{ isSubmitting ? '전송 중...' : '전송하기' }}
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="container">
+                <p>&copy; 2024 Portfolio. All rights reserved.</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
+
